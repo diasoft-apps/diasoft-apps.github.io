@@ -29,34 +29,50 @@
   <header>
     <p class="brand">DIASOFT</p>
     <h1>AutoLoc Pro – Politique de confidentialité</h1>
-    <p class="meta">Appli téléphone « AutoLoc Pro » (com.diasoft.autolocpro) · Dernière mise à jour : novembre 2026</p>
+    <p class="meta">Appli téléphone « AutoLoc Pro » (com.diasoft.autolocpro) · Dernière mise à jour : décembre 2026</p>
     <p><nav><a href="#fr">Français</a><a href="#ar">العربية</a></nav></p>
   </header>
 
   <section id="fr" lang="fr">
     <h2>En bref</h2>
-    <p>L'appli AutoLoc Pro n'envoie <strong>aucune donnée</strong> à DIASOFT ni à personne d'autre. Elle n'a ni compte, ni inscription, ni publicité, ni outil de mesure d'audience.</p>
+    <p>L'appli AutoLoc Pro n'envoie <strong>aucune donnée</strong> à DIASOFT ni à personne d'autre : elle ne fait que <strong>recevoir</strong> la copie de lecture que le logiciel de l'agence prépare. Elle n'a ni compte, ni inscription, ni publicité, ni outil de mesure d'audience.</p>
+    <p>Quand l'agence active le « téléphone en direct », cette copie transite par un petit service de relais, mais elle y est <strong>chiffrée de bout en bout</strong> : seuls le PC de l'agence et le téléphone jumelé possèdent la clé. Ni DIASOFT ni l'hébergeur ne peuvent la lire (détails plus bas).</p>
 
     <h2>Ce que fait l'appli</h2>
-    <p>AutoLoc Pro est le compagnon du logiciel AutoLoc Pro installé sur le PC d'une agence de location de voitures. Ce logiciel dépose une copie de lecture dans le Google Drive de l'agence. L'utilisateur choisit lui-même ce fichier avec le sélecteur de fichiers d'Android, et l'appli se contente de le lire et de l'afficher sur le téléphone.</p>
+    <p>AutoLoc Pro est le compagnon du logiciel AutoLoc Pro installé sur le PC d'une agence de location de voitures. Ce logiciel prépare une copie de lecture, que l'appli reçoit de l'une des deux façons suivantes (au choix de l'agence) :</p>
+    <ul>
+      <li><strong>Google Drive</strong> : la copie est déposée dans le Google Drive de l'agence ; l'utilisateur choisit lui-même ce fichier avec le sélecteur de fichiers d'Android et l'appli se contente de le lire.</li>
+      <li><strong>Téléphone en direct (relais)</strong> : l'utilisateur jumelle le téléphone avec le PC une seule fois en scannant un QR code affiché par le logiciel. Ensuite, le PC dépose la copie <strong>chiffrée</strong> sur un service de relais, et l'appli la télécharge régulièrement et la déchiffre sur le téléphone.</li>
+    </ul>
+    <p>Dans les deux cas, l'appli se contente d'afficher la copie : elle ne modifie rien.</p>
+
+    <h2>Le relais et le chiffrement</h2>
+    <ul>
+      <li>La copie est chiffrée sur le PC (AES-256-GCM) avant l'envoi. La clé est créée sur le PC et transmise au téléphone par le QR code ; elle n'est <strong>jamais envoyée au relais</strong>.</li>
+      <li>Le relais, exploité par DIASOFT et hébergé chez Cloudflare, ne stocke qu'un fichier chiffré illisible par agence, identifié par un code aléatoire. Il le conserve tant que le PC l'actualise et l'efface après 90 jours sans mise à jour.</li>
+      <li>Comme pour tout accès à Internet, l'hébergeur voit techniquement l'adresse IP, l'heure et la taille des échanges. Il n'en voit jamais le contenu.</li>
+      <li>L'utilisateur peut tout arrêter : « Se déconnecter du PC » dans l'appli, « Arrêter le relais » dans le logiciel.</li>
+      <li>Le code de jumelage ouvre la lecture des données de l'agence : il ne doit pas être partagé.</li>
+    </ul>
 
     <h2>Données affichées</h2>
     <ul>
       <li>Les voitures de l'agence (immatriculation, modèle, état, kilométrage).</li>
       <li>Les contrats en cours : nom et téléphone du client, dates, montants payés et restant dus.</li>
-      <li>Les alertes de l'agence (retards, départs et retours prévus).</li>
+      <li>Les alertes de l'agence : retards, départs et retours, paiements et cautions, amendes, sinistres, entretien, échéances des voitures, stock, documents et tâches, y compris la date de fin de validité d'un permis de conduire quand elle demande une action.</li>
     </ul>
-    <p>La copie ne contient <strong>ni pièce d'identité, ni permis de conduire, ni adresse, ni comptabilité</strong>. Ces données appartiennent à l'agence, qui en est responsable ; elles restent dans le téléphone et dans le Google Drive de l'agence. DIASOFT n'y a pas accès.</p>
+    <p>La copie ne contient <strong>ni numéro de pièce d'identité ou de permis de conduire, ni image de document, ni adresse de client, ni comptes de l'agence</strong>. Ces données appartiennent à l'agence, qui en est responsable ; elles restent dans le téléphone, dans le Google Drive de l'agence et, sous forme chiffrée, sur le relais. DIASOFT n'y a pas accès en clair.</p>
 
     <h2>Autorisations</h2>
     <ul>
       <li><strong>Accès au fichier choisi</strong> : uniquement le fichier sélectionné par l'utilisateur, rien d'autre.</li>
-      <li><strong>État du réseau</strong> : pour dire si le téléphone est hors connexion.</li>
+      <li><strong>Internet et état du réseau</strong> : pour télécharger la copie chiffrée depuis le relais et dire si le téléphone est hors connexion.</li>
+      <li><strong>Caméra</strong> : uniquement pour scanner le QR code de jumelage. Aucune photo ni vidéo n'est enregistrée ni envoyée. La caméra reste facultative : on peut coller le code à la place.</li>
       <li>Les boutons « Appeler » et « WhatsApp » ouvrent les applis du téléphone ; l'appel ou le message n'est envoyé que si l'utilisateur le décide.</li>
     </ul>
 
     <h2>Conservation et suppression</h2>
-    <p>L'appli garde sur le téléphone la dernière copie lue, pour rester utilisable sans Internet, ainsi que la langue choisie. Désinstaller l'appli efface tout cela. Le fichier d'origine reste dans le Google Drive de l'agence.</p>
+    <p>L'appli garde sur le téléphone la dernière copie lue, pour rester utilisable sans Internet, ainsi que la langue choisie et, en cas de jumelage, le code de jumelage. Désinstaller l'appli ou toucher « Se déconnecter du PC » efface tout cela. Le fichier d'origine reste dans le Google Drive de l'agence ou sur le PC.</p>
 
     <h2>Enfants</h2>
     <p>AutoLoc Pro est un outil professionnel destiné aux adultes. Il ne s'adresse pas aux enfants.</p>
@@ -67,28 +83,44 @@
 
   <section id="ar" lang="ar" dir="rtl">
     <h2>باختصار</h2>
-    <p>تطبيق AutoLoc Pro <strong>لا يرسل أي بيانات</strong> إلى DIASOFT ولا إلى أي جهة أخرى. لا يوجد فيه حساب ولا تسجيل ولا إشهار ولا أداة لقياس الاستعمال.</p>
+    <p>تطبيق AutoLoc Pro <strong>لا يرسل أي بيانات</strong> إلى DIASOFT ولا إلى أي جهة أخرى: هو فقط <strong>يستقبل</strong> نسخة القراءة التي يجهزها برنامج الوكالة. لا يوجد فيه حساب ولا تسجيل ولا إشهار ولا أداة لقياس الاستعمال.</p>
+    <p>عندما تفعّل الوكالة «الهاتف المباشر»، تمر هذه النسخة عبر خدمة وسيطة صغيرة، لكنها تكون هناك <strong>مشفّرة من طرف إلى طرف</strong>: لا يملك المفتاح إلا حاسوب الوكالة والهاتف المربوط. لا تستطيع DIASOFT ولا الجهة المستضيفة قراءتها (التفاصيل أدناه).</p>
 
     <h2>ماذا يفعل التطبيق</h2>
-    <p>تطبيق AutoLoc Pro رفيق لبرنامج AutoLoc Pro المثبت في حاسوب وكالة كراء السيارات. يضع البرنامج نسخة للقراءة في حساب Google Drive الخاص بالوكالة. يختار المستعمل هذا الملف بنفسه، ويكتفي التطبيق بقراءته وعرضه على الهاتف.</p>
+    <p>تطبيق AutoLoc Pro رفيق لبرنامج AutoLoc Pro المثبت في حاسوب وكالة كراء السيارات. يجهز البرنامج نسخة للقراءة يستقبلها التطبيق بإحدى طريقتين (بحسب اختيار الوكالة):</p>
+    <ul>
+      <li><strong>Google Drive</strong>: توضع النسخة في حساب Google Drive الخاص بالوكالة، ويختار المستعمل الملف بنفسه ويكتفي التطبيق بقراءته.</li>
+      <li><strong>الهاتف المباشر (الوسيط)</strong>: يربط المستعمل الهاتف بالحاسوب مرة واحدة بمسح رمز QR يعرضه البرنامج. بعد ذلك يضع الحاسوب النسخة <strong>مشفّرة</strong> على خدمة وسيطة، ويحمّلها التطبيق بانتظام ويفك تشفيرها في الهاتف.</li>
+    </ul>
+    <p>في الحالتين يكتفي التطبيق بعرض النسخة ولا يعدّل أي شيء.</p>
+
+    <h2>الوسيط والتشفير</h2>
+    <ul>
+      <li>تُشفَّر النسخة في الحاسوب (AES-256-GCM) قبل الإرسال. يُنشأ المفتاح في الحاسوب ويصل إلى الهاتف عبر رمز QR، و<strong>لا يُرسل أبدا إلى الوسيط</strong>.</li>
+      <li>الوسيط تشغّله DIASOFT وتستضيفه Cloudflare، ولا يحفظ إلا ملفا مشفّرا لا يمكن قراءته لكل وكالة، بمعرّف عشوائي. يبقى الملف ما دام الحاسوب يحدّثه ويُمحى بعد 90 يوما بلا تحديث.</li>
+      <li>كما في أي اتصال بالإنترنت، ترى الجهة المستضيفة تقنيا عنوان IP ووقت التبادل وحجمه، ولا ترى محتواه أبدا.</li>
+      <li>يستطيع المستعمل إيقاف كل شيء: «قطع الربط مع الحاسوب» في التطبيق، و«إيقاف الوسيط» في البرنامج.</li>
+      <li>رمز الربط يتيح قراءة بيانات الوكالة، فلا يجوز نشره.</li>
+    </ul>
 
     <h2>البيانات المعروضة</h2>
     <ul>
       <li>سيارات الوكالة: الترقيم، والطراز، والحالة، وعدد الكيلومترات.</li>
       <li>العقود الجارية: اسم الزبون وهاتفه، والتواريخ، والمبالغ المدفوعة والباقية.</li>
-      <li>تنبيهات الوكالة: التأخيرات، والانطلاقات والإرجاعات المرتقبة.</li>
+      <li>تنبيهات الوكالة: التأخيرات، والتسليمات والإرجاعات، والأداءات والضمانات، والغرامات، والحوادث، والصيانة، وآجال السيارات، والمخزون، والوثائق والمهام، وكذلك تاريخ انتهاء صلاحية رخصة السياقة عندما يتطلب إجراء.</li>
     </ul>
-    <p>لا تحتوي النسخة على <strong>بطاقة التعريف ولا رخصة السياقة ولا العنوان ولا المحاسبة</strong>. هذه البيانات ملك للوكالة وهي المسؤولة عنها، وتبقى في الهاتف وفي حساب Google Drive الخاص بالوكالة. ولا تطلع عليها DIASOFT.</p>
+    <p>لا تحتوي النسخة على <strong>رقم بطاقة التعريف أو رخصة السياقة ولا صور الوثائق ولا عناوين الزبناء ولا حسابات الوكالة</strong>. هذه البيانات ملك للوكالة وهي المسؤولة عنها، وتبقى في الهاتف وفي حساب Google Drive الخاص بالوكالة، وبصيغة مشفّرة في الوسيط. ولا تطلع عليها DIASOFT بشكل مقروء.</p>
 
     <h2>الأذونات</h2>
     <ul>
       <li><strong>الوصول إلى الملف المختار</strong>: الملف الذي يختاره المستعمل فقط، ولا شيء غيره.</li>
-      <li><strong>حالة الشبكة</strong>: لمعرفة هل الهاتف غير متصل بالإنترنت.</li>
+      <li><strong>الإنترنت وحالة الشبكة</strong>: لتحميل النسخة المشفّرة من الوسيط ولمعرفة هل الهاتف غير متصل.</li>
+      <li><strong>الكاميرا</strong>: فقط لمسح رمز QR الخاص بالربط. لا تُسجَّل ولا تُرسل أي صورة أو فيديو. والكاميرا اختيارية: يمكن لصق الرمز بدلا من ذلك.</li>
       <li>زر الاتصال وزر واتساب يفتحان تطبيقات الهاتف، ولا يتم الاتصال أو الإرسال إلا بقرار من المستعمل.</li>
     </ul>
 
     <h2>الحفظ والحذف</h2>
-    <p>يحتفظ التطبيق في الهاتف بآخر نسخة مقروءة ليبقى صالحا بدون إنترنت، وباللغة المختارة. وحذف التطبيق يمحو كل ذلك. ويبقى الملف الأصلي في حساب Google Drive الخاص بالوكالة.</p>
+    <p>يحتفظ التطبيق في الهاتف بآخر نسخة مقروءة ليبقى صالحا بدون إنترنت، وباللغة المختارة، وعند الربط رمز الربط. وحذف التطبيق أو الضغط على «قطع الربط مع الحاسوب» يمحو كل ذلك. ويبقى الملف الأصلي في حساب Google Drive الخاص بالوكالة أو في الحاسوب.</p>
 
     <h2>الأطفال</h2>
     <p>AutoLoc Pro أداة مهنية موجهة للكبار، وليست موجهة للأطفال.</p>
